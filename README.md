@@ -5,11 +5,12 @@ Welcome to my personal repository of study notes, summaries, and quick reference
 ---
 
 ## 🗺️ Table of Contents
-* [IT Foundation Review Notes](#️-it-foundation-review-notes)
+* [IT Foundation Review Notes](#-it-foundation-review-notes)
 * [Git Notes](#-git-notes)
 * [VS Code Notes](#-vscode-notes)
 * [Python Notes](#-python-notes)
 * [Web Fundamentals Notes](#-web-fundamentals-notes)
+* [Android Development](#-android-development)
 * [Docker Notes](#-docker-notes)
 * [Data Engineering Notes](#-data-engr-notes)
 * [SQL Notes](#-sql-notes)
@@ -41,6 +42,9 @@ Welcome to my personal repository of study notes, summaries, and quick reference
 * [basic-javascript.md](./web-fundamentals-notes/basic-javascript.md)
 * [chrome-devtools.md](./web-fundamentals-notes/chrome-devtools.md)
 * [auth.md](./web-fundamentals-notes/auth.md)
+
+## 📱 Android Development
+* [android-kotlin-dev-masterclass.md](./android-dev-notes/android-kotlin-dev-masterclass.md)
 
 ## 🐳 Docker Notes
 * [docker-hands-on-devops.md](./docker-notes/docker-hands-on-devops.md)
