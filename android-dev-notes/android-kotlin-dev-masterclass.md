@@ -3,6 +3,7 @@
 ---
 ## Table of Contents
 * [Creating Your First Project](#creating-your-first-project)
+* [Working with Variables and Data Types](#working-with-variables-and-data-types)
 
 ---
 
@@ -29,5 +30,82 @@
 * `main`: name of the function
 * `println()`: body of the function code
 * **play button**: to run the code
+
+---
+
+## Working with Variables and Data Types
+### String
+* `var userName: String = "Jayson"`
+    - `var`: used for assigning variables that **CAN** be replaced by a new value
+    - `val`: used for assigning variables that **CANNOT** be replaced by a new value
+    - Name of the variable should be in **camelCase**
+    - **String**: data type
+    - `= "Jayson"`: variable value
+* It will also work even if you don't put the data type. Example: `var userName = "Jayson"`
+* `$`: to use that variable inside quotation marks
+    - Example: `println("Hello $userName")`
+* `userName = "John"` to replace the value of the variable that has been declared by `var`. Note: It should be the same data type.
+
+<br>
+
+### Int
+* used for whole numbers
+* `var age: Int = 22` or `var age = 22`
+* `println("Hello $userName! Your age is $age!")`
+* `val integerMaxValue = Int.MAX_VALUE` to get the **maximum** value that you can put in an **integer** data type.
+* `val integerMinValue = Int.MIN_VALUE` to get the **minimum** value that you can put in an **integer** data type.
+```
+The integer maximum value is 2147483647
+The integer minimum value is -2147483648
+```
+
+#### Byte
+* used for small whole numbers
+* `val byteMaxValue: Byte = Byte.MAX_VALUE`
+* `val byteMinValue: Byte = Byte.MIN_VALUE`
+```
+The byte maximum value is 127
+The byte minimum value is -128
+```
+
+#### Short
+* `val shortMaxValue: Short = Short.MAX_VALUE`
+* `val shortMinValue: Short = Short.MIN_VALUE`
+```
+The short maximum value is 32767
+The short minimum value is -32768
+```
+
+#### Long
+* used for large whole numbers
+* `val myNumber = 28L`
+* `val longMaxValue: Long = Long.MAX_VALUE`
+* `val longMinValue: Long = Long.MIN_VALUE`
+```
+The long maximum value is 9223372036854775807
+The long minimum value is -9223372036854775808
+```
+
+#### Double
+* the default used for numbers with decimals
+* `val myNumber = 2.5`
+
+#### Float
+* also used for numbers with decimals, but it is not the default data type
+* `val myNumber = 2.5F`
+* `val myNumber = 2F`, Output is 2.0
+
+<br>
+
+### Char
+* stores single character only
+* use single apostrophe
+* `val myCharValue: Char = 'D'` or `val myCharValue = 'D'`
+
+<br>
+
+### Boolean
+* stores only **true** or **false** value
+* `val myBooleanValue: Boolean = true` or `val myBooleanValue = true`
 
 ---
