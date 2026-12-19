@@ -4,6 +4,7 @@
 ## Table of Contents
 * [Creating Your First Project](#creating-your-first-project)
 * [Working with Variables and Data Types](#working-with-variables-and-data-types)
+* [Operators and Operations](#operators-and-operations)
 
 ---
 
@@ -108,4 +109,37 @@ The long minimum value is -9223372036854775808
 * stores only **true** or **false** value
 * `val myBooleanValue: Boolean = true` or `val myBooleanValue = true`
 
+---
+
+## Operators and Operations
+* Simple Example:
+``` kt
+fun main() {
+    val x = 5
+    val y = 3
+
+    println("x + y = ${x + y}") // 8
+    println("x - y = ${x - y}") // 2
+    println("x * y = ${x * y}") // 15
+    println("x / y = ${x / y}") // 1, the default data type is Int so it not showed the decimal
+    println("x % y = ${x % y}") // 2
+    println("(3 + 3) * 4 = ${(3 + 3) * 4}") // 24
+
+    // Note: If you make at least 1 Double data type variable, the default result will be Double
+    val z = 2.0
+    println("x / y = ${x / z}") // 2.5
+
+    // Shortcuts for incrementing / decrementing
+    var result = x + y
+    result += 2
+    println(result) // 10
+
+    var a = 0
+    println(a++) // 0 - it showed the value of variable "a" (0) before adding 1
+    println(++a) // 2 - it added 1 to the value of variable "a" (1), that's why it now shows 2
+
+    var b = 0
+    println(--b) // -1
+}
+```
 ---
