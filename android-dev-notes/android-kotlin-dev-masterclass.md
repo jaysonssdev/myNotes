@@ -7,6 +7,7 @@
 * [Operators and Operations](#operators-and-operations)
 * [Control Flow](#control-flow)
 * [Comparison and Logical Operators](#comparison-and-logical-operators)
+* [Nullability in Kotlin](#nullability-in-kotlin)
 
 ---
 
@@ -199,4 +200,58 @@ fun main() {
     println(!hasID)              // false
 }
 ```
+---
+
+## Nullability in Kotlin
+Nullability in Kotlin is a feature that **allows developers to handle variables that may or may not contain a value (null)**. It helps **prevent common errors**, such as `NullPointerException`, which occurs when a program tries to access something that has no value.
+
+#### 1. Nullable and Non-nullable Variables
+Kotlin has two types of variables:
+* **Non-nullable**: Cannot contain a null value.
+* **Nullable**: Can contain a `null` value. To declare one, add a question mark (`?`) after the data type.
+* Example:
+```kt
+fun main() {
+    var name: String = "John"
+    var age: Int? = null
+
+    println(name)
+    println(age)
+}
+```
+
+#### 2. Safe Call Operator (`?.`)
+The safe call operator allows you to access a property or function only if the variable is not null.
+```kt
+val name: String? = null
+
+println(name?.length) // null
+```
+
+#### 3. Elvis Operator (`?:`)
+The Elvis operator provides a default value when a variable is null.
+```kt
+val name: String? = null
+
+val result = name ?: "Unknown"
+
+println(result) // Unknown
+```
+
+#### 4. Not-null Assertion Operator (`!!`)
+The `!!` operator tells Kotlin that a **variable is not null**. However, if the value is actually null, it will cause a `NullPointerException`.
+``` kt
+val name: String? = "John"
+
+println(name!!.length) // 4
+```
+
+#### Summary
+* `?` – Allows a variable to contain null.
+
+* `?.` – Safely accesses a variable that might be null.
+
+* `?:` – Provides a default value if the variable is null.
+
+* `!!` – Forces Kotlin to treat a value as non-null.
 ---
