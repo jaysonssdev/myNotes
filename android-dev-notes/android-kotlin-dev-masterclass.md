@@ -5,6 +5,7 @@
 * [Creating Your First Project](#creating-your-first-project)
 * [Working with Variables and Data Types](#working-with-variables-and-data-types)
 * [Operators and Operations](#operators-and-operations)
+* [Control Flow](#control-flow)
 
 ---
 
@@ -140,6 +141,35 @@ fun main() {
 
     var b = 0
     println(--b) // -1
+}
+```
+---
+
+## Control Flow
+* Simple Example:
+``` kt
+fun main() {
+    val isActive = false
+    if (isActive) {
+        println("The condition is true.") 
+    } else {
+        println("The condition is false.")
+    }
+    // The condition is false.
+}
+```
+* Greater than / Less than Example:
+``` kt
+fun main() {
+    val myNumber = 5
+    if (myNumber >= 4) {
+        println("The number is greater than 4.") 
+    } else if (myNumber > 6) {  // you can put as many "else if" as you want 
+        println("The number is greater than 6.") 
+    } else {
+        println("The condition is false.") 
+    }
+    // The number is greater than 4.
 }
 ```
 ---
