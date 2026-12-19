@@ -6,6 +6,7 @@
 * [Working with Variables and Data Types](#working-with-variables-and-data-types)
 * [Operators and Operations](#operators-and-operations)
 * [Control Flow](#control-flow)
+* [Comparison and Logical Operators](#comparison-and-logical-operators)
 
 ---
 
@@ -170,6 +171,32 @@ fun main() {
         println("The condition is false.") 
     }
     // The number is greater than 4.
+}
+```
+---
+
+## Comparison and Logical Operators
+#### Comparison Operators
+Comparison operators compare two values and return a Boolean result (true or false).
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-19_14-00.png)
+
+#### Logical Operators
+Logical operators are used to combine or reverse conditions.
+* `&&`: AND – true if both conditions are true. Example: `5 > 3 && 10 > 5`
+* `||`: OR – true if at least one condition is true. Example: `5 > 3 || 10 < 5`
+* `!`: NOT – reverses the Boolean result. Example: `!(5 > 3)`
+* More Examples:
+``` kt
+fun main() {
+    val age = 20
+    val hasID = true
+
+    println(age >= 18)           // true
+    println(age < 18)            // false
+    println(age >= 18 && hasID)  // true
+    println(age < 18 || hasID)   // true
+    println(!hasID)              // false
 }
 ```
 ---
