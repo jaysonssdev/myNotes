@@ -8,6 +8,7 @@
 * [Control Flow](#control-flow)
 * [Comparison and Logical Operators](#comparison-and-logical-operators)
 * [Nullability in Kotlin](#nullability-in-kotlin)
+* [Functions](#functions)
 
 ---
 
@@ -254,4 +255,124 @@ println(name!!.length) // 4
 * `?:` – Provides a default value if the variable is null.
 
 * `!!` – Forces Kotlin to treat a value as non-null.
+---
+
+## Functions
+Functions in Kotlin are **blocks of code designed to perform a specific task**. They help organize code, avoid repetition, and make programs easier to understand and maintain.
+
+#### 1. Declaring a Function
+* In Kotlin, functions are declared using the `fun` keyword, followed by the function name and parentheses.
+* Example:
+```kt
+fun greet() {
+    println("Hello, World!")
+}
+
+fun main() {
+    greet()
+}
+// Output: Hello, World!
+```
+
+#### 2. Functions with Parameters
+* Parameters allow you to pass information or values into a function.
+* Example:
+```kt
+fun greet(name: String) {
+    println("Hello, $name!")
+}
+
+fun main() {
+    greet("John")
+}
+// Output: Hello, John!
+```
+
+#### 3. Functions with Return Values
+* A function can return a result using the `return` keyword. The return type is specified after a colon (`:`).
+* Example:
+```kt
+fun add(a: Int, b: Int): Int {
+    return a + b
+}
+
+fun main() {
+    val result = add(5, 3)
+    println(result)
+}
+// Output: 8
+```
+
+#### 4. Single-Expression Functions
+* Kotlin also allows shorter functions using the `=` symbol when the function contains only one expression.
+* Example:
+```kt
+fun multiply(a: Int, b: Int) = a * b
+
+fun main() {
+    println(multiply(4, 5))
+}
+// Output: 20
+```
+
+#### 5. Functions with a Default Parameter
+* In Kotlin, a function with a default parameter is a function that has a parameter **with an assigned default value**. This means **you can call the function without providing a value for that parameter** because Kotlin will automatically use the default value.
+* Example: 
+```kt
+fun greet(name: String = "Guest") {
+    println("Hello, $name!")
+}
+
+// How to call the function:
+fun main() {
+    greet()           // Output: Hello, Guest!
+    greet("John")     // Output: Hello, John!
+}
+```
+
+#### 6. Specifying which Parameter to Give
+* In Kotlin, we can give arguments even if it's NOT in order by specifying the name of the parameter. Note: Just make sure that you have provided a default parameter.
+* Example:
+```kt
+fun sendMessage(name: String = "User", message: String = "") {
+    println("Name = $name and message = $message")
+}
+// You can give just the second argument
+fun main() {
+    sendMessage(message = "Hello!")
+}
+// Output: Name = User and message = Hello!
+```
+
+#### 7. Function with `vararg`
+* In Kotlin, a function with `vararg` is a function that **can accept a variable number of arguments of the same data type**. This means **you can pass zero, one, or many arguments** without needing to declare a separate parameter for each one.
+* Example:
+```kt
+fun printNames(vararg names: String) {
+    for (name in names) {
+        println(name)
+    }
+}
+// How to call the function:
+fun main() {
+    printNames("John")
+    printNames("John", "Mary", "Peter")
+}
+```
+
+
+#### Summary
+* `fun` – Used to declare a function.
+
+* **Parameters** – Values passed into a function.
+
+* `return` – Sends a result back from a function.
+
+* **Return Type** – Specifies the type of value a function returns.
+
+* **Single-expression function** – A shorter way to write simple functions.
+
+* **Default Parameter** – Default value is assigned.
+
+* `vararg` – Used if the number of arguments is variable.
 ---
