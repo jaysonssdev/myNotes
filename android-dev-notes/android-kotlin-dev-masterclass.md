@@ -9,6 +9,7 @@
 * [Comparison and Logical Operators](#comparison-and-logical-operators)
 * [Nullability in Kotlin](#nullability-in-kotlin)
 * [Functions](#functions)
+* [Loops and Control Keywords](#loops-and-control-keywords)
 
 ---
 
@@ -375,4 +376,172 @@ fun main() {
 * **Default Parameter** – Default value is assigned.
 
 * `vararg` – Used if the number of arguments is variable.
+---
+
+## Loops and Control Keywords
+In Kotlin, **loops** are used to repeatedly execute a block of code as long as a certain condition is met or while going through a collection of items. Meanwhile, **control keywords** help manage how loops behave.
+
+### Loops in Kotlin
+#### 1. For Loop
+* A `for` loop is used to iterate over a **range, array, list, or other collection of items**.
+* Example:
+```kt
+fun main() {
+    for (i in 1..5) {
+        println(i)
+    }
+}
+```
+* Output:
+```
+1
+2
+3
+4
+5
+```
+* Other formats:
+```kt
+// This will give you numbers 1 to 9 only
+for (i in 1 until 10) {
+println(i)
+}
+
+// This will give you numbers from highest to lowest - 10, 9, 8, 7, 6, 5, 4, 3, 2, 1
+for (i in 10 downTo 1) {
+println(i)
+}
+
+// This will provide numbers every 2 steps - 1, 3, 5, 7, 9
+for (i in 10 downTo 1 step 2) {
+println(i)
+}
+```
+
+#### 2. While Loop
+* A `while` loop repeatedly executes code as long as its condition is **true**.
+* Example:
+```kt
+fun main() {
+    var number = 1
+
+    while (number <= 5) {
+        println(number)
+        number++
+    }
+}
+```
+* Output:
+```
+1
+2
+3
+4
+5
+```
+#### 3. Do-While Loop
+* A `do-while` loop is similar to a while loop, but it **executes the code at least once** before checking the condition.
+* Example:
+```kt
+fun main() {
+    var number = 1
+
+    do {
+        println(number)
+        number++
+    } while (number <= 5)
+}
+```
+* Output:
+```
+1
+2
+3
+4
+5
+```
+
+<br>
+
+### Control Keywords in Kotlin
+Control keywords allow you to **change the normal flow of a loop** or program.
+#### 1. Break
+* The `break` keyword **immediately stops a loop, even if the loop condition is still true**.
+* Example:
+```kt
+fun main() {
+    for (i in 1..5) {
+        if (i == 3) {
+            break
+        }
+        println(i)
+    }
+}
+```
+* Output:
+```
+1
+2
+```
+* Explanation:
+    - When i reaches 3, `break` stops the loop completely. Numbers 3, 4, and 5 are not printed.
+
+#### 2. Continue
+* The `continue` keyword **skips the current iteration and moves to the next one**.
+* Example:
+```kt
+fun main() {
+    for (i in 1..5) {
+        if (i == 3) {
+            continue
+        }
+        println(i)
+    }
+}
+```
+* Output:
+```
+1
+2
+4
+5
+```
+* Explanation:
+    - When i equals 3, `continue` skips that iteration. The loop continues with the next number.
+
+#### 3. Return
+* The `return` keyword **exits a function and can optionally send a value back** to the code that called it.
+* Example:
+```kt
+fun checkNumber(): Int {
+    return 10
+}
+
+fun main() {
+    val result = checkNumber()
+    println(result)
+}
+```
+* Output:
+```
+10
+```
+* Explanation:
+    - return 10 ends the checkNumber() function.
+    - It sends the value 10 back to the caller.
+    - The value is stored in result and printed.
+
+### Quick Summary
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-20_13-26.png)
+
+### Simple Real-Life Example
+Imagine you are counting students in a classroom:
+* **For loop**: Count students from 1 to 10.
+* **While loop**: Continue counting while there are still students.
+* **Do-while loop**: Count at least one student before checking if there are more.
+* **Break**: Stop counting when you reach student number 5.
+* **Continue**: Skip a student who is absent.
+* **Return**: Finish the counting function and return the total number of students.
+
 ---
