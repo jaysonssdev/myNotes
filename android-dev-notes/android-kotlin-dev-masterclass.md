@@ -10,6 +10,7 @@
 * [Nullability in Kotlin](#nullability-in-kotlin)
 * [Functions](#functions)
 * [Loops and Control Keywords](#loops-and-control-keywords)
+* [Arrays](#arrays)
 
 ---
 
@@ -543,5 +544,125 @@ Imagine you are counting students in a classroom:
 * **Break**: Stop counting when you reach student number 5.
 * **Continue**: Skip a student who is absent.
 * **Return**: Finish the counting function and return the total number of students.
+
+---
+
+## Arrays
+In Kotlin, an **Array** is a collection of elements that **stores multiple values in a single variable** instead of creating separate variables for each value.
+
+Arrays are useful when you want to **store and manage related data**, such as student names, ages, grades, or numbers.
+
+#### 1. Creating an Array
+* You can create an array in Kotlin using the `arrayOf()` function.
+* Example:
+```kt
+fun main() {
+    val numbers = arrayOf(10, 20, 30, 40, 50)
+
+    println(numbers.contentToString())
+}
+```
+* Output:
+```
+[10, 20, 30, 40, 50]
+```
+* Explanation:
+    - `val` declares a variable.
+    - `numbers` is the name of the array.
+    - `arrayOf()` creates an array containing multiple values.
+    - `contentToString()` displays all array elements in a readable format.
+
+#### 2. Accessing Array Elements
+* You can access individual elements using their **index**.
+* An index represents the position of an element in an array. In Kotlin, **array indexing starts at 0**, not 1.
+* Example:
+```kt
+fun main() {
+    val fruits = arrayOf("Apple", "Banana", "Mango")
+
+    println(fruits[0])
+    println(fruits[1])
+    println(fruits[2])
+}
+```
+* Output:
+```
+Apple
+Banana
+Mango
+```
+#### 3. Modifying Array Elements
+* You can change an array element by assigning a new value to its index.
+* Example:
+```kt
+fun main() {
+    val colors = arrayOf("Red", "Blue", "Green")
+
+    colors[1] = "Yellow"
+
+    println(colors.contentToString())
+}
+```
+* Output:
+```
+[Red, Yellow, Green]
+```
+* **Note**: Even though the array is declared using `val`, its elements can still be modified. However, **the array variable itself cannot be reassigned**.
+
+#### 4. Getting the Size of an Array
+* You can use the `.size` property to determine how many elements an array contains.
+* Example:
+```kt
+fun main() {
+    val animals = arrayOf("Dog", "Cat", "Bird", "Fish")
+
+    println("Number of animals: ${animals.size}")
+}
+```
+* Output:
+```
+Number of animals: 4
+```
+#### 5. Looping Through an Array
+* You can use a `for` loop to display all the elements of an array without accessing each index manually.
+* Example:
+```kt
+fun main() {
+    val names = arrayOf("John", "Anna", "Mark")
+
+    for (name in names) {
+        println(name)
+    }
+}
+```
+* Output:
+```
+John
+Anna
+Mark
+```
+* If you want to see only a certain data type using loop:
+```kt
+fun main() {
+    val mixedElements = arrayOf(4,5,6,7,4,"Name 1",'a')
+
+    for (i in mixedElements) {
+        if (i is Char) {
+            print(i)
+        }
+    }
+}
+```
+* Output:
+```
+a
+```
+
+#### 6. Different Types of Arrays in Kotlin
+* Kotlin supports arrays for different data types.
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-20_14-50.png)
+
+* You can also use `arrayOf()` for different object types, provided the **elements have a compatible inferred type**.
 
 ---
