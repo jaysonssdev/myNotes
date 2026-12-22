@@ -11,6 +11,7 @@
 * [Functions](#functions)
 * [Loops and Control Keywords](#loops-and-control-keywords)
 * [Arrays](#arrays)
+* [Object-Oriented Programming (OOP)](#object-oriented-programming-oop)
 
 ---
 
@@ -664,5 +665,437 @@ a
 ![alt text](images/android-kotlin-dev-masterclass/2026-12-20_14-50.png)
 
 * You can also use `arrayOf()` for different object types, provided the **elements have a compatible inferred type**.
+
+---
+
+## Object-Oriented Programming (OOP)
+Object-Oriented Programming (OOP) is a programming approach that **organizes code around objects** rather than just functions and instructions.
+
+### Classes and Objects
+#### 1. Class
+* A class is a **blueprint or template** for creating objects.
+```kt
+class Student {
+    var name = "John"
+    var age = 20
+}
+```
+
+#### 2. Object
+* An object is an **actual instance of a class**.
+```kt
+fun main() {
+    val student1 = Student()
+
+    println(student1.name)
+    println(student1.age)
+}
+```
+* Output:
+```
+John
+20
+```
+* Think of it this way:
+    - **Class** = Blueprint of a house.
+    - **Object** = Actual house built using that blueprint.
+
+#### An object represents something that has:
+* **Properties** – what an object has (data or characteristics).
+* **Methods** – what an object can do (actions or behaviors).
+* Example: a Car has properties such as its brand, color, and speed. It also has methods such as drive(), brake(), and stop().
+```kt
+// Create a Class with Properties using Constructor
+class Car (var brand: String, var color: String, var speed: Int) {
+    // Create its Methods using Functions
+    fun drive() {
+        println("You're driving the car.")
+    }
+
+    fun brake() {
+        println("You used the brake of the car.")
+    }
+
+    fun stop() {
+        println("You stopped the car.")
+    }
+}
+
+// Create a new variable to create an object with its specific properties
+val car1 = Car("Toyota", "Blue", 120)
+// To use its method
+car1.drive()
+```
+<br>
+
+### Class Initialization
+Kotlin separates object construction into headers, property declarations, and initializer blocks:
+
+#### 1. Primary constructor
+* **Defined directly in the class header**. Prefixing parameters with val or var automatically creates and initializes class properties. Also used on the example above (Car class).
+* Example:
+```kt
+class Student(val name: String, val age: Int)
+
+fun main() {
+    val student = Student("John", 20)
+
+    println(student.name)
+    println(student.age)
+}
+```
+* Output:
+```
+John
+20
+```
+* Explanation:
+    - `Student` is the class.
+    - `name` and `age` are constructor parameters.
+    - `Student("John", 20)` creates an object and initializes its properties.
+    - `val` makes these properties read-only after initialization.
+
+#### 2. Secondary constructors
+* A Secondary Constructor allows us to **provide additional ways to create and initialize objects**.
+* It is declared using the `constructor` keyword.
+* Example:
+```kt
+class Student {
+    var name: String
+    var age: Int
+
+    constructor(name: String, age: Int) {
+        this.name = name
+        this.age = age
+    }
+}
+
+fun main() {
+    val student = Student("Maria", 21)
+
+    println(student.name)
+    println(student.age)
+}
+```
+* Output:
+```
+Maria
+21
+```
+* Explanation:
+    - `constructor()` defines the secondary constructor.
+    - `this.name` refers to the class property.
+    - `this.age` refers to the class property.
+    - The constructor assigns the values passed when creating the object.
+
+
+#### 3. Initializer blocks (`init`)
+* An `init` block contains code that **runs automatically when an object is created**.
+* It is commonly used to perform additional initialization tasks.
+* Example:
+```kt
+class Student(val name: String, val age: Int) {
+
+    init {
+        println("Student object created!")
+        println("Name: $name")
+        println("Age: $age")
+    }
+}
+
+fun main() {
+    val student = Student("Alex", 22)
+}
+```
+* Output:
+```
+Student object created!
+Name: Alex
+Age: 22
+```
+* Explanation:
+    - `init` contains initialization code.
+    - It executes automatically when the object is created.
+    - It can access the primary constructor parameters.
+
+#### 4. Property Initializers
+* A Property Initializer **assigns a default value** directly when declaring a property inside a class.
+* Example:
+```kt
+class Car {
+    val brand = "Toyota"
+    var color = "Red"
+    var speed = 0
+}
+
+fun main() {
+    val myCar = Car()
+
+    println(myCar.brand)
+    println(myCar.color)
+    println(myCar.speed)
+}
+```
+* Output:
+```
+Toyota
+Red
+0
+```
+* Explanation:
+    - `brand` is initialized with "Toyota".
+    - `color` is initialized with "Red".
+    - `speed` is initialized with 0.
+    - These values are assigned automatically when the object is created.
+
+#### 5. Order of Class Initialization
+When an object is created, Kotlin generally executes:
+1. Primary constructor parameters.
+2. Property initializers and init blocks, in the order they appear in the class body.
+3. Secondary constructor body, if a secondary constructor is used.
+
+#### 6. `lateinit`
+* It allows you to **declare a variable without immediately assigning a value** to it. You can assign the value later, before using it.
+* In simple terms, instead of initializing a variable when declaring it, you tell Kotlin: "I will initialize this variable later."
+* Example:
+```kt
+// Without lateinit:
+class Student {
+    var name: String = "John"
+}
+
+// With lateinit:
+class Student {
+    lateinit var name: String
+}
+
+fun main() {
+    val student = Student()
+
+    student.name = "John"
+
+    println(student.name)
+}
+```
+* Output:
+```
+John
+```
+* Important Rules of `lateinit`:
+    - It only works with `var`, not `val`.
+    - It only works with n**on-nullable properties**.
+    - It **cannot** be used with primitive types such as Int, Double, and Boolean.
+    - You must initialize the variable before accessing it.
+
+<br>
+
+### Special Classes & Object Declarations
+
+#### 1. Nested & Inner Classes
+* Kotlin allows you to **declare a class inside another class**. This is called a nested class. There are two types:
+* **A. Nested Class**
+    - A class declared inside another class.
+    - It **cannot directly access** the properties or functions of the outer class.
+    - It behaves like a separate class.
+    - Example:
+    ```kt
+    class Outer {
+        private val message = "Hello!"
+
+        class Nested {
+            fun display() {
+                println("This is a nested class")
+            }
+        }
+    }
+
+    fun main() {
+        val obj = Outer.Nested()
+        obj.display()
+    }
+    ```
+    - Output:
+    ```
+    This is a nested class
+    ```
+* **B. Inner Class**
+    - A class declared inside another class using the `inner` keyword.
+    - It **can access** the properties and functions of the outer class.
+    - It needs an instance of the outer class to be created.
+    - Example:
+    ```kt
+    class Outer {
+        private val message = "Hello from Outer!"
+
+        inner class Inner {
+            fun display() {
+                println(message)
+            }
+        }
+    }
+
+    fun main() {
+        val obj = Outer().Inner()
+        obj.display()
+    }
+    ```
+    - Output:
+    ```
+    Hello from Outer!
+    ```
+
+#### 2. Enum Classes
+- An enum class **is used when you have a fixed set of possible values**, preventing invalid values from being used.
+- It is useful for representing things like **days, months, colors, or directions**.
+- Example:
+```kt
+enum class Day {
+    MONDAY,
+    TUESDAY,
+    WEDNESDAY,
+    THURSDAY,
+    FRIDAY,
+    SATURDAY,
+    SUNDAY
+}
+
+fun main() {
+    val today = Day.MONDAY
+
+    println(today)
+}
+```
+* Output:
+```
+MONDAY
+```
+* You can also use **enum values** in a `when` expression. Example:
+```kt
+enum class TrafficLight {
+    RED, YELLOW, GREEN
+}
+
+fun main() {
+    val light = TrafficLight.RED
+
+    when (light) {
+        TrafficLight.RED -> println("Stop")
+        TrafficLight.YELLOW -> println("Slow down")
+        TrafficLight.GREEN -> println("Go")
+    }
+}
+```
+* Output:
+```
+Stop
+```
+
+#### 3. Singletons
+- A singleton is a class that has **only one shared instance throughout the application**.
+- In Kotlin, you can create a singleton using the `object` keyword.
+- You don't need to create an instance using a constructor.
+- Example:
+```kt
+object Database {
+    fun connect() {
+        println("Connected to database!")
+    }
+}
+
+fun main() {
+    Database.connect()
+    Database.connect()
+}
+```
+* Output:
+```
+Connected to database!
+Connected to database!
+```
+* Notice that we accessed `Database` directly **without creating an object** using `Database()`.
+
+#### 4. Companion Objects
+* A companion object **allows you to define properties and functions inside a class that can be accessed using the class name without creating an instance**.
+* It is similar to using static members in Java, although Kotlin companion objects are actual objects.
+* Example: 
+```kt
+class Student {
+    companion object {
+        val school = "ABC University"
+
+        fun displaySchool() {
+            println(school)
+        }
+    }
+}
+
+fun main() {
+    println(Student.school)
+
+    Student.displaySchool()
+}
+```
+* Output:
+```
+ABC University
+ABC University
+```
+* You can also use companion objects to create instances of a class.
+```kt
+class Student(val name: String) {
+    companion object {
+        fun createStudent(): Student {
+            return Student("John")
+        }
+    }
+}
+
+fun main() {
+    val student = Student.createStudent()
+
+    println(student.name)
+}
+```
+* Output:
+```
+John
+```
+* **Remember:** A companion object is useful for factory functions, shared constants, and functions that belong conceptually to a class rather than an individual instance.
+
+#### 5. Lazy Initialization
+* Lazy initialization means that a **variable is initialized only when it is accessed for the first time**.
+* In Kotlin, you can use the by `lazy` keyword.
+* This helps **avoid creating or calculating something until it is actually needed**.
+* Example:
+```kt
+fun main() {
+    val message by lazy {
+        println("Initializing message...")
+        "Hello, Kotlin!"
+    }
+
+    println("Program started")
+
+    println(message)
+    println(message)
+}
+```
+* Output:
+```
+Program started
+Initializing message...
+Hello, Kotlin!
+Hello, Kotlin!
+```
+* Explanation:
+    - When `message` is declared, it is not initialized immediately.
+    - The program prints `"Program started"`.
+    - When `message` is accessed for the first time, its initialization code runs.
+    - The result is stored.
+    - When `message` is accessed again, the stored result is reused.
+
+#### Summary
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-22_13-04.png)
 
 ---
