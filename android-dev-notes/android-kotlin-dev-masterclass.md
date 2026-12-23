@@ -12,6 +12,7 @@
 * [Loops and Control Keywords](#loops-and-control-keywords)
 * [Arrays](#arrays)
 * [Object-Oriented Programming (OOP)](#object-oriented-programming-oop)
+* [Advanced OOP](#advanced-oop)
 
 ---
 
@@ -1097,5 +1098,266 @@ Hello, Kotlin!
 #### Summary
 
 ![alt text](images/android-kotlin-dev-masterclass/2026-12-22_13-04.png)
+
+---
+
+## Advanced OOP
+Advanced OOP concepts help make your code more reusable, organized, flexible, and easier to maintain.
+
+### Inheritance
+* Inheritance **allows one class to inherit properties and functions from another class**.
+    - Parent class – The class being inherited.
+    - Child class – The class that inherits from the parent.
+    - Kotlin uses the `open` keyword to allow a class to be inherited.
+* Example:
+```kt
+open class Animal {
+    fun eat() {
+        println("Animal is eating")
+    }
+}
+
+class Dog : Animal() {
+    fun bark() {
+        println("Dog is barking")
+    }
+}
+
+fun main() {
+    val dog = Dog()
+
+    dog.eat()
+    dog.bark()
+}
+```
+* Output:
+```
+Animal is eating
+Dog is barking
+```
+* Explanation: The `Dog` class inherits the `eat()` function from `Animal`. Therefore, the dog can use both `eat()` and `bark()`.
+* Remember: Inheritance promotes code reusability.
+
+### Interfaces
+* An interface is **like a contract that tells a class what functions or properties it must provide**.
+* It is useful when different classes need to perform the **same actions but have different implementations**.
+* Example: Imagine a payment system where customers can pay using cash or GCash.
+```kt
+interface Payment {
+    fun pay(amount: Double)
+}
+
+class CashPayment : Payment {
+    override fun pay(amount: Double) {
+        println("Paid ₱$amount using Cash")
+    }
+}
+
+class GCashPayment : Payment {
+    override fun pay(amount: Double) {
+        println("Paid ₱$amount using GCash")
+    }
+}
+
+fun main() {
+    val cash = CashPayment()
+    val gcash = GCashPayment()
+
+    cash.pay(500.0)
+    gcash.pay(1000.0)
+}
+```
+* Output:
+```
+Paid ₱500.0 using Cash
+Paid ₱1000.0 using GCash
+```
+* Explanation: Both classes implement the `Payment` interface, but each provides its own way of processing payments.
+
+* Remember: Interfaces allow different classes to follow the same rules while having different behaviors.
+
+### Sealed Class
+* A sealed class is a **class that restricts which classes can inherit from it**.
+* It is useful when you want to represent a limited number of possible states or outcomes.
+* Example: Imagine a login system with three possible results.
+```kt
+sealed class LoginResult {
+    data object Success : LoginResult()
+    data class Error(val message: String) : LoginResult()
+    data object Loading : LoginResult()
+}
+
+fun checkLogin(result: LoginResult) {
+    when (result) {
+        is LoginResult.Success ->
+            println("Login successful!")
+
+        is LoginResult.Error ->
+            println(result.message)
+
+        is LoginResult.Loading ->
+            println("Please wait...")
+    }
+}
+
+fun main() {
+    checkLogin(LoginResult.Success)
+    checkLogin(LoginResult.Error("Wrong password"))
+    checkLogin(LoginResult.Loading)
+}
+```
+* Output:
+```
+Login successful!
+Wrong password
+Please wait...
+```
+* Explanation: The `LoginResult` sealed class only allows the defined types of results. The `when` expression can check all possible cases.
+
+* Remember: Sealed classes are useful for **managing limited and predictable outcomes**.
+
+### Abstract Classes
+* An abstract class is a class that **cannot be directly instantiated** (you cannot create an object from it).
+* It serves as a **blueprint for other classes**.
+* An abstract class can contain:
+    - Abstract functions (functions without implementation).
+    - Regular functions (functions with implementation).
+    - Properties.
+* Example:
+```kt
+abstract class Vehicle {
+    abstract fun start()
+
+    fun stop() {
+        println("Vehicle stopped")
+    }
+}
+
+class Car : Vehicle() {
+    override fun start() {
+        println("Car started")
+    }
+}
+
+fun main() {
+    val car = Car()
+
+    car.start()
+    car.stop()
+}
+```
+* Output:
+```
+Car started
+Vehicle stopped
+```
+* Explanation: The `Vehicle` class requires its child classes to implement `start()`. However, the `stop()` function is already implemented and can be inherited.
+
+* Remember: Abstract classes **provide a common foundation for related classes**.
+
+### Data Class
+* A data class is a special Kotlin class **designed to store data**.
+* Kotlin automatically generates useful functions such as:
+    - `toString()` – Displays the object's information.
+    - `equals()` – Compares objects based on their properties.
+    - `copy()` – Creates a copy of an object.
+    - `componentN()` – Allows destructuring.
+* Example:
+```kt
+data class Student(
+    val name: String,
+    val age: Int
+)
+
+fun main() {
+    val student1 = Student("John", 20)
+
+    println(student1)
+
+    val student2 = student1.copy(age = 21)
+
+    println(student2)
+}
+```
+* Output:
+```
+Student(name=John, age=20)
+Student(name=John, age=21)
+```
+* Explanation: Instead of manually creating functions to display or copy student information, Kotlin **automatically provides them**.
+
+* Remember: Use data classes when your **main purpose is to store information**.
+
+### Object Expression
+* An object expression allows you to **create an anonymous object without declaring a separate named class**.
+* It is useful when you need a **quick, one-time implementation of an interface or abstract class**.
+* Example:
+```kt
+interface Greeting {
+    fun sayHello()
+}
+
+fun main() {
+
+    val person = object : Greeting {
+        override fun sayHello() {
+            println("Hello! Welcome to Kotlin!")
+        }
+    }
+
+    person.sayHello()
+}
+```
+* Output:
+```
+Hello! Welcome to Kotlin!
+```
+* Explanation: Instead of creating a separate class that implements `Greeting`, we directly create an object using `object : Greeting`.
+
+* Remember: Object expressions are useful for creating one-time objects without declaring a separate class.
+
+### Delegation
+* Delegation is a programming technique where **one class passes the responsibility of performing certain tasks to another object**.
+* It is like **Inheritance** but you can inherit multiple classes.
+* In Kotlin, delegation can be done using the `by` keyword.
+* Example:
+```kt
+interface Printer {
+    fun printMessage()
+}
+
+class RealPrinter : Printer {
+    override fun printMessage() {
+        println("Printing a document...")
+    }
+}
+
+class OfficePrinter(
+    private val printer: Printer
+) : Printer by printer
+
+fun main() {
+    val realPrinter = RealPrinter()
+
+    val officePrinter = OfficePrinter(realPrinter)
+
+    officePrinter.printMessage()
+}
+```
+* Output:
+```
+Printing a document...
+```
+* Explanation: The `OfficePrinter` class delegates the implementation of `Printer` to the `RealPrinter` object. Instead of writing the `printMessage()` function again, Kotlin automatically forwards the call to the delegated object.
+
+* Remember: Delegation **promotes code reuse and avoids unnecessary code duplication**.
+
+### Quick Review: Differences Between the Concepts
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-22_15-38.png)
+
+### Important Differences to Remember
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-22_15-39.png)
 
 ---
