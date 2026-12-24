@@ -13,6 +13,7 @@
 * [Arrays](#arrays)
 * [Object-Oriented Programming (OOP)](#object-oriented-programming-oop)
 * [Advanced OOP](#advanced-oop)
+* [Collections & Operations](#collections--operations)
 
 ---
 
@@ -1359,5 +1360,459 @@ Printing a document...
 ### Important Differences to Remember
 
 ![alt text](images/android-kotlin-dev-masterclass/2026-12-22_15-39.png)
+
+---
+
+## Collections & Operations
+Kotlin collections allow you to store, organize, access, and manipulate groups of data. Kotlin provides **three main collection types: List, Set, and Map**, along with many useful operations.
+
+### List, Set, and Map
+* These are the three basic collection types in Kotlin.
+
+#### A. List
+* A List is an **ordered** collection that **allows duplicate** elements.
+```kt
+val fruits = listOf("Apple", "Banana", "Mango", "Apple")
+
+println(fruits[0]) // Apple
+println(fruits)    // [Apple, Banana, Mango, Apple]
+```
+- **Maintains insertion order**.
+- **Allows duplicate** values.
+- Access elements using an **index**.
+- You can use `mutableListOf()` if you want to add, remove, or modify elements.
+```kt
+val fruits = mutableListOf("Apple", "Banana")
+fruits.add("Mango")
+println(fruits) // [Apple, Banana, Mango]
+```
+
+#### B. Set
+* A Set is a collection that **stores unique elements only**. It does not allow duplicates.
+```kt
+val numbers = setOf(1, 2, 3, 2, 1)
+
+println(numbers) // [1, 2, 3]
+```
+- Does **NOT allow duplicate** values.
+- `setOf()` **preserves insertion order** in its iteration.
+- You can use `mutableSetOf()` if you want to add, remove, or modify elements.
+
+#### C. Map
+* A Map stores data in **key-value pairs**. Each key must be unique.
+```kt
+val student = mapOf(
+    "name" to "John",
+    "age" to 20,
+    "course" to "IT"
+)
+
+println(student["name"]) // John
+println(student["age"])  // 20
+```
+- Stores information as **key-value pairs**.
+- **Keys must be unique**.
+- **Values can be duplicated**.
+- **Access values using their keys**.
+- You can use `mutableMapOf()` if you want to add, remove, or modify key pairs.
+
+<br>
+
+### Flatten
+* Flatten **converts a collection of collections into a single collection**.
+* In simple terms, it removes the nested structure.
+```kt
+val numbers = listOf(
+    listOf(1, 2),
+    listOf(3, 4),
+    listOf(5, 6)
+)
+
+val result = numbers.flatten()
+
+println(result)
+// [1, 2, 3, 4, 5, 6]
+```
+
+<br>
+
+### String Representation
+* Kotlin provides functions to **convert collections into readable strings**.
+* Two commonly used functions are `joinToString()` and `toString()`.
+
+#### A. `toString()`
+* Converts a collection into its string representation.
+```kt
+val fruits = listOf("Apple", "Banana", "Mango")
+
+println(fruits.toString())
+
+// [Apple, Banana, Mango]
+```
+
+#### B. `joinToString()`
+* Allows you to **customize how collection elements are displayed**.
+```kt
+val fruits = listOf("Apple", "Banana", "Mango")
+
+println(fruits.joinToString())
+
+// Apple, Banana, Mango
+```
+* You can customize the separator:
+```kt
+println(fruits.joinToString(" | "))
+
+// Apple | Banana | Mango
+```
+* You can also **add a prefix and suffix**:
+```kt
+println(fruits.joinToString(
+    separator = ", ",
+    prefix = "[",
+    postfix = "]"
+))
+
+// [Apple, Banana, Mango]
+```
+* **Remember:** `toString()` uses the default representation, while `joinToString()` lets you customize the output.
+
+<br>
+
+### Filtering
+* Filtering means **selecting only the elements that satisfy a specific condition**.
+* The most common function is `filter()`.
+```kt
+val numbers = listOf(1, 2, 3, 4, 5, 6)
+
+val evenNumbers = numbers.filter {
+    it % 2 == 0
+}
+
+println(evenNumbers)
+
+// [2, 4, 6]
+```
+* Explanation:
+    - `it` represents the current element.
+    - `%` is the modulo operator (returns the remainder).
+    - `it % 2 == 0` checks whether a number is even.
+
+* Other useful filtering functions:
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-23_15-19.png)
+
+* Examples:
+```kt
+val numbers = listOf(1, 2, 3, 4, 5)
+
+println(numbers.filterNot { it > 3 })
+// [1, 2, 3]
+
+val names = listOf("John", null, "Anna")
+
+println(names.filterNotNull())
+// [John, Anna]
+```
+
+<br>
+
+### Plus (+) and Minus (-) Operators
+Kotlin allows you to use `+` and `-` to add or remove elements from collections.
+
+#### Plus (+)
+* Adds elements to a collection and returns a new collection.
+```kt
+val numbers = listOf(1, 2, 3)
+
+val result = numbers + 4
+
+println(result)
+
+// [1, 2, 3, 4]
+```
+* You can also add another collection:
+```kt
+val first = listOf(1, 2)
+val second = listOf(3, 4)
+
+println(first + second)
+
+// [1, 2, 3, 4]
+```
+
+#### Minus (-)
+* Removes matching elements and returns a new collection.
+```kt
+val numbers = listOf(1, 2, 3, 4)
+
+val result = numbers - 3
+
+println(result)
+
+// [1, 2, 4]
+```
+* You can also remove multiple elements:
+```kt
+val numbers = listOf(1, 2, 3, 4, 5)
+
+println(numbers - listOf(2, 4))
+
+// [1, 3, 5]
+```
+* **Remember:** These operators normally **create a new collection instead of modifying the original one**.
+
+<br>
+
+### Grouping
+* Grouping means **organizing collection elements based on a specific condition or property**.
+* The commonly used function is `groupBy()`.
+```kt
+val names = listOf(
+    "John", "Anna", "James", "Alex", "Alice"
+)
+
+val grouped = names.groupBy {
+    it.first()
+}
+
+println(grouped)
+```
+* Output:
+```
+{
+    J=[John, James],
+    A=[Anna, Alex, Alice]
+}
+```
+* Explanation:
+    - `groupBy()` groups elements based on the result of the lambda expression.
+    - `it.first()` gets the first character of each name.
+    - Names starting with the same letter are placed in the same group.
+* Another Example:
+```kt
+val numbers = listOf(1, 2, 3, 4, 5, 6)
+
+val grouped = numbers.groupBy {
+    if (it % 2 == 0) "Even" else "Odd"
+}
+
+println(grouped)
+```
+* Output:
+```
+{
+    Odd=[1, 3, 5],
+    Even=[2, 4, 6]
+}
+```
+
+<br>
+
+### Retrieve Parts of Collections
+* Kotlin provides functions that **allow you to retrieve specific portions of a collection**.
+* Some common functions include:
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-23_15-32.png)
+
+* Examples:
+```kt
+val numbers = listOf(10, 20, 30, 40, 50)
+
+println(numbers.take(3))
+// [10, 20, 30]
+
+println(numbers.takeLast(2))
+// [40, 50]
+
+println(numbers.drop(2))
+// [30, 40, 50]
+
+println(numbers.slice(1..3))
+// [20, 30, 40]
+```
+* **Remember:** These functions help you get only the portion of a collection that you need.
+
+<br>
+
+### Retrieve Single Elements
+* Sometimes **you only need one element** instead of an entire collection.
+* Kotlin provides several functions for retrieving individual elements.
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-23_15-33.png)
+
+* Examples:
+```kt
+val numbers = listOf(10, 20, 30, 40, 50)
+
+println(numbers.first())
+// 10
+
+println(numbers.last())
+// 50
+
+println(numbers.find { it > 25 })
+// 30
+
+println(numbers.elementAt(2))
+// 30
+```
+* Example using `firstOrNull()`:
+```kt
+val numbers = emptyList<Int>()
+
+println(numbers.firstOrNull())
+// null
+```
+* **Remember:** Use `OrNull()` functions when a collection **might be empty or no matching element might exist**. They help avoid exceptions.
+
+<br>
+
+### Aggregate Operations
+* Aggregate operations **calculate a single result from multiple collection elements**.
+* These operations are **commonly used for mathematical calculations** and summaries.
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-23_15-40.png)
+
+* Examples:
+```kt
+val numbers = listOf(10, 20, 30, 40, 50)
+
+println(numbers.sum())
+// 150
+
+println(numbers.average())
+// 30.0
+
+println(numbers.count())
+// 5
+
+println(numbers.minOrNull())
+// 10
+
+println(numbers.maxOrNull())
+// 50
+```
+#### Understanding reduce() and fold()
+* Both functions combine collection elements into one result.
+#### `reduce()`:
+```kt
+val numbers = listOf(1, 2, 3, 4)
+
+val result = numbers.reduce { total, number ->
+    total + number
+}
+
+println(result)
+// 10
+```
+#### `fold()`:
+```kt
+val numbers = listOf(1, 2, 3, 4)
+
+val result = numbers.fold(10) { total, number ->
+    total + number
+}
+
+println(result)
+// 20
+```
+* The difference:
+    - `reduce()` uses the first element as its initial value.
+    - `fold()` allows you to provide your own initial value.
+    - `fold()` also works with an empty collection, returning the initial value.
+* **Remember:** Aggregate operations are **useful for calculating totals, averages, counts, and other summaries**.
+
+<br>
+
+### Comparable and Comparator
+Both `Comparable` and `Comparator` are used to define how objects should be compared and sorted.
+
+#### A. Comparable
+* Comparable **defines the natural ordering of objects inside a class**.
+* You implement the `compareTo()` function.
+* Example:
+```kt
+data class Student(
+    val name: String,
+    val age: Int
+) : Comparable<Student> {
+
+    override fun compareTo(other: Student): Int {
+        return this.age.compareTo(other.age)
+    }
+}
+```
+* Now let's sort students:
+```kt
+val students = listOf(
+    Student("John", 22),
+    Student("Anna", 19),
+    Student("Mark", 21)
+)
+
+val sorted = students.sorted()
+
+println(sorted)
+```
+* Output:
+```
+[
+  Student(name=Anna, age=19),
+  Student(name=Mark, age=21),
+  Student(name=John, age=22)
+]
+```
+* Explanation:
+    - `Comparable` is implemented inside the class.
+    - `compareTo()` defines the default sorting behavior.
+    - Here, students are sorted by age in ascending order.
+
+#### B. Comparator
+* Comparator **defines an external or custom ordering without modifying the original class**.
+* Example:
+```kt
+data class Student(
+    val name: String,
+    val age: Int
+)
+
+val students = listOf(
+    Student("John", 22),
+    Student("Anna", 19),
+    Student("Mark", 21)
+)
+
+val sorted = students.sortedWith(
+    compareBy { it.name }
+)
+
+println(sorted)
+```
+* Output:
+```
+[
+  Student(name=Anna, age=19),
+  Student(name=John, age=22),
+  Student(name=Mark, age=21)
+]
+```
+* Here, students are sorted alphabetically by name.
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-23_15-47.png)
+
+* For example, you can sort students by age or name using different comparators:
+
+```kt
+// Sort by age
+students.sortedWith(compareBy { it.age })
+
+// Sort by name
+students.sortedWith(compareBy { it.name })
+
+// Sort by age, descending
+students.sortedByDescending { it.age }
+```
+* **Remember:** Use `Comparable` when a class has a **natural/default sorting order**. Use `Comparator` when you need **different sorting options**.
 
 ---
