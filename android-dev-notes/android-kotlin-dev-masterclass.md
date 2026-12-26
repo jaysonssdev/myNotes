@@ -14,6 +14,7 @@
 * [Object-Oriented Programming (OOP)](#object-oriented-programming-oop)
 * [Advanced OOP](#advanced-oop)
 * [Collections & Operations](#collections--operations)
+* [Generics](#generics)
 
 ---
 
@@ -1814,5 +1815,284 @@ students.sortedWith(compareBy { it.name })
 students.sortedByDescending { it.age }
 ```
 * **Remember:** Use `Comparable` when a class has a **natural/default sorting order**. Use `Comparator` when you need **different sorting options**.
+
+---
+
+## Generics
+* Generics allow you to **write reusable code that works with different data types while maintaining type safety**.
+* Instead of creating separate functions or classes for String, Int, or other types, you can use a generic type.
+* Example:
+```kt
+class Box<T>(val value: T)
+
+fun main() {
+    val stringBox = Box("Hello")
+    val intBox = Box(100)
+
+    println(stringBox.value) // Hello
+    println(intBox.value)    // 100
+}
+```
+* Here, `T` is a type parameter. It can represent different data types depending on how the class is used.
+
+<br>
+
+### Type Parameters & Casting
+
+#### Type Parameters
+* A type parameter is a **placeholder for a data type**. In Kotlin, it is commonly represented by letters such as `T`, `E`, `K`, or `V`.
+* Example:
+```kt
+fun <T> display(value: T) {
+    println(value)
+}
+
+fun main() {
+    display("Hello")
+    display(123)
+    display(true)
+}
+```
+* Output:
+```
+Hello
+123
+true
+```
+* Explanation:
+    - `<T>` declares a generic type parameter.
+    - `value: T` means the parameter can accept any type.
+    - Kotlin automatically determines the type based on the argument.
+
+#### Casting
+* Casting means **converting or treating a value as another type**.
+* Kotlin provides:
+    - `as` – Unsafe casting. Throws an exception if the cast fails.
+    - `as?` – Safe casting. Returns null if the cast fails.
+* Example:
+```kt
+fun main() {
+    val value: Any = "Hello Kotlin"
+
+    val text = value as String
+    println(text.length) // 12
+
+    val number = value as? Int
+    println(number) // null
+}
+```
+* Explanation:
+    - `Any` can hold different types of values. We use casting when we need to treat that value as a more specific type.
+
+<br>
+
+### Upper Bounds
+* Upper bounds **restrict the types** that can be used as generic arguments.
+* In simple terms, **they specify the allowed types** for a generic parameter.
+* Kotlin uses `:` to define an upper bound.
+* Example:
+```kt
+fun <T : Number> calculate(value: T) {
+    println(value.toDouble())
+}
+
+fun main() {
+    calculate(100)
+    calculate(10.5)
+}
+```
+* Output:
+```
+100.0
+10.5
+```
+* Explanation:
+    - `<T : Number>` means `T` must be a subtype of `Number`.
+    - `Int`, `Double`, and `Float` are allowed.
+    - `String` is **not allowed** because it is not a subtype of `Number`.
+
+* For example, this will produce a compilation error:
+```kt
+calculate("Hello")
+```
+* Remember: Upper bounds are **used when you want to limit generic types** to specific classes or interfaces.
+
+<br>
+
+### Covariance & Contravariance
+* These concepts describe how generic types behave when working with parent and child classes.
+* Let's use this inheritance example:
+```kt
+open class Animal
+
+class Dog : Animal()
+```
+* Here, `Dog` is a subclass of `Animal`.
+
+#### Covariance (`out`)
+* Covariance means **a generic type can accept a subtype** where its parent type is expected.
+* Think of it as: `Producer = OUT`
+* Example:
+```kt
+class Box<out T>(val value: T)
+
+fun main() {
+    val dogBox: Box<Dog> = Box(Dog())
+
+    val animalBox: Box<Animal> = dogBox
+}
+```
+* Explanation:
+    - `out T` allows `T` to be returned or produced.
+    - Since `Dog` is an `Animal`, `Box<Dog>` can be assigned to `Box<Animal>`.
+    - This is useful when a class only provides or produces values.
+
+#### Contravariance (`in`)
+* Contravariance means **a generic type can accept a parent type** where a subtype is expected.
+* Think of it as: `Consumer = IN`
+* Example:
+```kt
+class Printer<in T> {
+    fun print(value: T) {
+        println(value)
+    }
+}
+
+fun main() {
+    val animalPrinter: Printer<Animal> = Printer()
+
+    val dogPrinter: Printer<Dog> = animalPrinter
+
+    dogPrinter.print(Dog())
+}
+```
+* Explanation:
+    - `in T` means the generic type consumes or accepts values.
+    - A printer that accepts any `Animal` can also accept a `Dog`.
+    - This allows `Printer<Animal>` to be assigned to `Printer<Dog>`.
+* **Quick Comparison:**
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-24_17-52.png)
+
+* Easy way to remember:
+    - `out` = You can get values out.
+    - `in` = You can put values in.
+
+<br>
+
+### Type Erasure & Reified
+
+#### Type Erasure
+* Type erasure means **generic type information is generally unavailable** at runtime on the JVM.
+* In simple terms, Kotlin knows the generic type during compilation, but that **information is erased** when the code runs on the JVM.
+* Example:
+```kt
+fun <T> checkType(value: T) {
+    // This is NOT allowed:
+    // if (value is T) { }
+}
+```
+* Why? Because Kotlin cannot directly check whether a value is of type T at runtime.
+* For example, you cannot normally do:
+```kt
+if (value is T)
+```
+* This is because `T` has been erased at runtime.
+
+#### Reified
+* Reified **allows you to access a generic type at runtime**.
+* To use it, you need:
+    - An `inline` function.
+    - The `reified` keyword.
+* Example:
+```kt
+inline fun <reified T> checkType(value: Any) {
+    if (value is T) {
+        println("Correct type!")
+    } else {
+        println("Wrong type!")
+    }
+}
+
+fun main() {
+    checkType<String>("Hello")
+    checkType<Int>("Hello")
+}
+```
+* Output:
+```
+Correct type!
+Wrong type!
+```
+* Explanation:
+    - `inline` allows the function's code to be inserted at the call site.
+    - `reified T` makes the actual type available for runtime checks.
+    - We can now use `is T` to check the type.
+
+<br>
+
+### Where & 2 Upper Bounds
+
+#### Where Clause
+* A `where` clause allows you to specify additional restrictions on a generic type parameter.
+* It is especially useful when **a generic type needs to implement multiple interfaces or inherit from a class and implement an interface**.
+* Example:
+```kt
+interface Printable {
+    fun print()
+}
+
+open class Person
+
+class Student : Person(), Printable {
+    override fun print() {
+        println("I am a student")
+    }
+}
+
+fun <T> display(value: T)
+    where T : Person, T : Printable {
+
+    value.print()
+}
+
+fun main() {
+    display(Student())
+}
+```
+* Output:
+```
+I am a student
+```
+* Explanation:
+```kt
+where T : Person, T : Printable
+```
+* This means:
+    - `T` must be a subclass of `Person`.
+    - `T` must also implement `Printable`.
+* Both conditions must be satisfied.
+
+#### Two Upper Bounds
+* Kotlin allows a generic type parameter to have **multiple upper bounds**.
+* For example:
+```kt
+fun <T> process(value: T)
+    where T : Number, T : Comparable<T> {
+
+    println(value.toDouble())
+    println(value.compareTo(value))
+}
+```
+* Explanation:
+    - Here, `T` has two upper bounds:
+        - `Number` – The type must be a numeric type.
+        - `Comparable<T>` – The type must be comparable with its own type.
+* This allows us to use methods from both `Number` and `Comparable`.
+* **Important:** Kotlin allows only one class as an upper bound, but you can specify multiple interface bounds.
+
+### Quick Review / Cheat Sheet
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-24_18-04.png)
 
 ---
