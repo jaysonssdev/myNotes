@@ -15,6 +15,7 @@
 * [Advanced OOP](#advanced-oop)
 * [Collections & Operations](#collections--operations)
 * [Generics](#generics)
+* [Language Features](#language-features)
 
 ---
 
@@ -2094,5 +2095,122 @@ fun <T> process(value: T)
 ### Quick Review / Cheat Sheet
 
 ![alt text](images/android-kotlin-dev-masterclass/2026-12-24_18-04.png)
+
+---
+
+## Language Features
+
+### Access Modifiers
+* Access modifiers in Kotlin **determine where classes, functions, properties, and other elements can be accessed in a program**. They help **control the visibility and accessibility of code**.
+* Kotlin has four access modifiers:
+    - `public`: Accessible from anywhere. This is the default modifier.
+    - `private`: Accessible **only within that kotlin file or class** (cannot be exported and imported to another file)
+    - `protected`: Accessible **only inside/within the class and its subclasses**.
+    - `internal`: Accessible within the same **module**.
+
+* Examples:
+```kt
+class Student {
+    public val name = "John"
+    private val age = 20
+    protected val grade = "A"
+    internal val school = "ABC School"
+
+    fun displayInfo() {
+        println(name)
+        println(age)
+    }
+}
+
+fun main() {
+    val student = Student()
+
+    println(student.name)   // Allowed
+    // println(student.age) // Error: private
+}
+```
+
+* Explanation:
+    - `name` can be accessed from anywhere.
+    - `age` can only be accessed inside the Student class.
+    - `grade` can be accessed inside Student and its subclasses.
+    - `school` can be accessed within the same module.
+* In short: Access modifiers control who can access different parts of your code.
+
+<br>
+
+### Packages & Imports
+* Packages and imports help organize Kotlin code and make it **easier to reuse classes, functions, and other elements across different files**.
+    - **Package:** A package groups related Kotlin classes and functions together.
+    - **Import:** An import allows you to use classes or functions from another package without writing their complete package name.
+
+* Example: Suppose you have a Kotlin file named `Student.kt`:
+```kt
+package school
+
+class Student {
+    fun introduce() {
+        println("Hello! I am a student.")
+    }
+}
+```
+* Now, in another file named `Main.kt`:
+```kt
+package app
+
+import school.Student
+
+fun main() {
+    val student = Student()
+    student.introduce()
+}
+```
+* Output:
+```
+Hello! I am a student.
+```
+* Note: You can import multiple functions from a package by using asterisk `*`. Example: `import school.*`
+* Explanation:
+    - `package school` places the `Student` class inside the `school` package.
+    - `package app` places the main program inside the `app` package.
+    - `import school.Student` allows the program to use the `Student` class.
+    - `Student()` creates an object of the imported class.
+
+* In short: Packages organize your code, while imports allow you to use code from other packages.
+
+<br>
+
+### Exceptions (Try/Catch/Finally)
+* Exceptions are errors or unexpected events that occur while a program is running. Kotlin uses `try`, `catch`, and `finally` to handle exceptions and prevent unexpected program termination.
+* There are three important parts:
+    - **try:** Contains the code that might cause an exception.
+    - **catch:** Handles the exception if an error occurs.
+    - **finally:** Contains code that executes whether an exception occurs or not.
+
+* Example:
+```kt
+fun main() {
+    try {
+        val number = 10 / 0
+        println(number)
+    } catch (e: ArithmeticException) {
+        println("Error: Cannot divide by zero!")
+    } finally {
+        println("Program finished.")
+    }
+}
+```
+* Output:
+```
+Error: Cannot divide by zero!
+Program finished.
+```
+* Explanation:
+    - `try` attempts to divide 10 by 0.
+    - Since division by zero is not allowed for integers, an `ArithmeticException` occurs.
+    - `catch` handles the error and displays an error message instead of allowing the exception to go unhandled.
+    - `finally` executes regardless of whether an exception occurs.
+
+* In short: Try/catch/finally helps handle errors gracefully and allows your program to continue or clean up properly.
 
 ---
