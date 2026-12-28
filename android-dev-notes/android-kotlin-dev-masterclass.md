@@ -16,6 +16,7 @@
 * [Collections & Operations](#collections--operations)
 * [Generics](#generics)
 * [Language Features](#language-features)
+* [Functional Programming](#functional-programming)
 
 ---
 
@@ -2212,5 +2213,284 @@ Program finished.
     - `finally` executes regardless of whether an exception occurs.
 
 * In short: Try/catch/finally helps handle errors gracefully and allows your program to continue or clean up properly.
+
+---
+
+## Functional Programming
+* Functional Programming (FP) is a programming style where **functions are treated as values**. This means you can:
+    - Store functions in variables.
+    - Pass functions as arguments to other functions.
+    - Return functions from other functions.
+    - Write cleaner and more reusable code.
+
+### Lambda & Higher-Order Functions
+
+#### Lambda Expressions
+* A lambda is a **function without a name**. It allows you to write small pieces of functionality directly where you need them.
+* Syntax:
+```kt
+{ parameters -> code }
+```
+* Example: 
+```kt
+fun main() {
+    val greet = { name: String ->
+        "Hello, $name!"
+    }
+
+    println(greet("John"))
+}
+```
+* Output:
+```
+Hello, John!
+```
+* Explanation:
+    - `greet` stores a lambda expression.
+    - `name: String` is the parameter.
+    - `->` separates the parameter from the function body.
+    - `"Hello, $name!"` is the returned result.
+
+#### Higher-Order Functions
+* A higher-order function is a function that either:
+    - Accepts another function as a parameter.
+    - Returns a function as its result.
+* Example:
+```kt
+fun calculate(
+    a: Int,
+    b: Int,
+    operation: (Int, Int) -> Int
+): Int {
+    return operation(a, b)
+}
+
+fun main() {
+    val result = calculate(10, 5) { x, y ->
+        x + y
+    }
+
+    println(result)
+}
+```
+* Output:
+```
+15
+```
+* Explanation:
+    - `calculate()` is a higher-order function.
+    - `operation` accepts a function as a parameter.
+    - `(Int, Int) -> Int` means the function accepts two integers and returns an integer.
+    - `{ x, y -> x + y }` is the lambda passed into calculate().
+* Another example:
+```kt
+val numbers = listOf(1, 2, 3, 4, 5)
+
+val doubled = numbers.map { number ->
+    number * 2
+}
+
+println(doubled)
+```
+* Output:
+```
+[2, 4, 6, 8, 10]
+```
+* Here, `map()` is a higher-order function because it accepts a lambda.
+
+<br>
+
+### `it` Keyword
+* The `it` keyword is an implicit parameter name used in Kotlin lambdas when there is **only ONE parameter and you don't explicitly name it**.
+* Instead of writing the parameter name yourself, Kotlin automatically provides it.
+* Example **without** `it`:
+```kt
+val numbers = listOf(1, 2, 3, 4, 5)
+
+val doubled = numbers.map { number ->
+    number * 2
+}
+
+println(doubled)
+```
+* Example **using** `it`:
+```kt
+val numbers = listOf(1, 2, 3, 4, 5)
+
+val doubled = numbers.map {
+    it * 2
+}
+
+println(doubled)
+```
+* Output: Both examples produce exactly the same result!
+```
+[2, 4, 6, 8, 10]
+```
+* Explanation:
+    - `map` processes each item in the list.
+    - `it` represents the current item being processed.
+    - `it * 2` multiplies the current item by two.
+* Another example:
+```kt
+val names = listOf("John", "Mary", "Alex")
+
+names.forEach {
+    println("Hello, $it!")
+}
+```
+* Output:
+```
+Hello, John!
+Hello, Mary!
+Hello, Alex!
+```
+
+<br>
+
+### Scope Functions (`let`, `run`, `apply`, `also`, `with`)
+* Scope functions are Kotlin functions that allow you to **execute code within the context of an object**.
+* They help make your **code shorter, cleaner, and easier to read**.
+* Kotlin has five commonly used scope functions:
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-27_14-15.png)
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-27_14-39.png)
+
+#### `let`
+* Purpose: Used to **access an object and perform operations on it**. Commonly **used for null safety**.
+    - Uses `it` to access the object.
+    - Returns the result of the **lambda**.
+* Example:
+```kt
+fun main() {
+    val name: String? = "John"
+
+    name?.let {
+        println("Hello, $it!")
+    }
+}
+```
+* Output:
+```
+Hello, John!
+```
+* Explanation:
+    - `name` is nullable (`String?`).
+    - `?.let` executes the block only if `name` is not null.
+    - `it` represents the non-null value of `name`.
+
+#### `run`
+* Purpose: Used to **perform multiple operations** on an object and return a result.
+    - Uses `this` to access the object. 
+    - Returns the **lambda** result.
+* Example:
+```kt
+fun main() {
+    val name = "John"
+
+    val result = name.run {
+        println("Name: $this")
+        length
+    }
+
+    println("Length: $result")
+}
+```
+* Output:
+```
+Name: John
+Length: 4
+```
+* Explanation:
+    - `this` refers to the object (`name`).
+    - `length` gets the length of the string.
+    - `run` returns `4`.
+
+#### `apply`
+* Purpose: Used to **configure or initialize an object**.
+    - Uses `this` to access the object.
+    - Returns the **original object**.
+* Example:
+```kt
+data class Person(
+    var name: String = "",
+    var age: Int = 0
+)
+
+fun main() {
+    val person = Person().apply {
+        name = "John"
+        age = 25
+    }
+
+    println(person)
+}
+```
+* Output:
+```
+Person(name=John, age=25)
+```
+* Explanation:
+    - `apply` lets you configure the object's properties.
+    - You can directly access `name` and `age` without writing `person.name`.
+    - It returns the original `Person` object.
+
+#### `also`
+* Purpose: Used to **perform additional actions on an object without changing the object itself**. Commonly used for **logging or debugging**.
+    - Uses `it` to access the object.
+    - Returns the **original** object.
+* Example:
+```kt
+fun main() {
+    val name = "John"
+
+    val result = name.also {
+        println("Original name: $it")
+    }
+
+    println(result)
+}
+```
+* Output:
+```
+Original name: John
+John
+```
+* Explanation:
+    - `also` performs an additional action (printing the name).
+    - `it` refers to the original object.
+    - It returns the original object.
+
+#### `with`
+* Purpose: Used to **perform multiple operations on an object without repeatedly referencing its name**.
+    - Uses `this` to access the object.
+    - Returns the **lambda** result.
+    - Unlike the other four, `with` is called as `with(object)`, **NOT** `object.with`.
+* Example:
+```kt
+fun main() {
+    val person = Person("John", 25)
+
+    val result = with(person) {
+        println(name)
+        println(age)
+
+        "Person information displayed!"
+    }
+
+    println(result)
+}
+```
+* Output:
+```
+John
+25
+Person information displayed!
+```
+* Explanation:
+    - `with(person)` executes the block using `person` as its context.
+    - You can access `name` and `age` directly.
+    - It returns the last expression in the block.
 
 ---
