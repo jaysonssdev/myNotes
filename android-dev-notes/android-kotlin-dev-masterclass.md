@@ -17,6 +17,7 @@
 * [Generics](#generics)
 * [Language Features](#language-features)
 * [Functional Programming](#functional-programming)
+* [Concurrency & Coroutines](#concurrency--coroutines)
 
 ---
 
@@ -2492,5 +2493,387 @@ Person information displayed!
     - `with(person)` executes the block using `person` as its context.
     - You can access `name` and `age` directly.
     - It returns the last expression in the block.
+
+---
+
+## Concurrency & Coroutines
+
+### Threads
+* A thread is the smallest unit of execution within a program. It **allows your application to perform multiple tasks at the same time without waiting for one task to finish** before starting another.
+* For example:
+    - Thread 1 downloads an image.
+    - Thread 2 plays music.
+    - Thread 3 updates the user interface.
+* Example:
+```kt
+fun main() {
+    val thread = Thread {
+        println("Running in another thread!")
+    }
+
+    thread.start()
+
+    println("Main thread is running!")
+}
+```
+* Explanation:
+    - `Thread { }` creates a new thread.
+    - `start()` starts executing the thread.
+    - The **main thread can continue working while the new thread runs**.
+    - The **output order is not guaranteed** because both threads run independently.
+
+<br>
+
+### Coroutines Introduction
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-28_14-26.png)
+
+* Coroutines are lightweight units of execution that **allow you to perform asynchronous (multi-tasking) tasks** without blocking a thread.
+* They are commonly used for:
+    - API requests.
+    - Database operations.
+    - File operations.
+    - Background tasks.
+* Unlike traditional threads, **coroutines are lightweight** and **many coroutines can share a small number of threads**.
+* Example:
+```kt
+import kotlinx.coroutines.*
+
+fun main() = runBlocking {
+    launch {
+        delay(1000)
+        println("Hello from Coroutine!")
+    }
+
+    println("Hello from Main!")
+}
+```
+* Possible output:
+```
+Hello from Main!
+Hello from Coroutine!
+```
+* Explanation:
+    - `runBlocking` creates a coroutine scope and blocks the current thread until its children finish.
+    - `launch` starts a new coroutine.
+    - `delay(1000)` suspends the coroutine for one second without blocking its thread.
+* Remember: **Coroutines are not threads**. They can suspend and resume on different threads depending on the dispatcher.
+
+<br>
+
+### Implementing Coroutines
+* To use Kotlin Coroutines, you generally need the `kotlinx.coroutines` library.
+* For example, in Gradle:
+```kt
+dependencies {
+    implementation(
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2"
+    )
+}
+```
+* There are three basic things to understand:
+1. **Coroutine scope** – Defines the lifecycle of coroutines.
+2. **Coroutine builder** – Starts a coroutine.
+3. **Suspending function** – A function that can pause execution without blocking a thread.
+
+* Example:
+```kt
+import kotlinx.coroutines.*
+
+suspend fun getUser(): String {
+    delay(1000)
+    return "John"
+}
+
+fun main() = runBlocking {
+    val user = getUser()
+    println(user)
+}
+```
+* Explanation:
+    - `suspend` marks a function that can suspend execution.
+    - `delay()` pauses the coroutine without blocking its thread.
+    - `getUser()` returns a result after one second.
+    - `runBlocking` provides a coroutine scope to call the suspending function.
+* Remember: A `suspend` function **does not automatically run in the background**. It can suspend, but its execution context depends on how it is called.
+
+<br>
+
+### Coroutine Builders: `launch`, `async`, `runBlocking`
+* Coroutine builders are functions used **to start coroutines**.
+* There are three commonly used builders:
+
+#### `launch`
+* Starts a coroutine and returns a `Job`.
+* Use it when you want to **execute something without returning a result**.
+```kt
+fun main() = runBlocking {
+    val job = launch {
+        delay(1000)
+        println("Task completed!")
+    }
+
+    println("Waiting...")
+    job.join()
+}
+```
+* Explanation:
+    - `launch` starts a coroutine.
+    - `Job` represents the coroutine's lifecycle.
+    - `join()` waits until the coroutine finishes.
+
+#### `async`
+* Starts a coroutine and returns a `Deferred` object, which represents a future result.
+* **Use it when you need a value returned** from a coroutine.
+```kt
+fun main() = runBlocking {
+    val result = async {
+        delay(1000)
+        100
+    }
+
+    println(result.await())
+}
+```
+* Explanation:
+    - `async` starts a coroutine.
+    - `Deferred` represents the result that will eventually be available.
+    - `await()` waits for the result and returns it.
+
+#### `runBlocking`
+* Creates a coroutine scope and blocks the current thread **until all its child coroutines finish**.
+* It is commonly **used in simple examples and testing**.
+```kt
+fun main() = runBlocking {
+    launch {
+        delay(1000)
+        println("Coroutine finished!")
+    }
+
+    println("Main is waiting...")
+}
+```
+* Explanation:
+    - `runBlocking` blocks the current thread.
+    - It waits for its child coroutines to complete before returning.
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-28_13-33.png)
+
+<br>
+
+### Cancellations, Timeouts, Exceptions
+* These concepts help you manage coroutine execution safely.
+
+#### Cancellation
+* Cancellation means **stopping a coroutine before it finishes**.
+* Example:
+```kt
+fun main() = runBlocking {
+    val job = launch {
+        repeat(10) {
+            println("Working...")
+            delay(500)
+        }
+    }
+
+    delay(1200)
+    job.cancelAndJoin()
+
+    println("Coroutine cancelled!")
+}
+```
+* Explanation:
+    - `cancel()` requests cancellation.
+    - `join()` waits for completion.
+    - `cancelAndJoin()` cancels the coroutine and waits until it finishes.
+
+#### Timeouts
+* A timeout **automatically cancels an operation if it takes too long**.
+* Example:
+```kt
+fun main() = runBlocking {
+    try {
+        withTimeout(2000) {
+            repeat(10) {
+                println("Working...")
+                delay(500)
+            }
+        }
+    } catch (e: TimeoutCancellationException) {
+        println("Task timed out!")
+    }
+}
+```
+* Explanation:
+    - `withTimeout(2000)` gives the coroutine two seconds.
+    - If the operation takes longer, it gets cancelled.
+    - `TimeoutCancellationException` can be caught to handle the timeout.
+
+#### Exceptions
+* Exceptions are **errors that occur while a coroutine is executing**.
+* Example:
+```kt
+fun main() = runBlocking {
+    try {
+        val result = async {
+            throw Exception("Something went wrong!")
+        }
+
+        result.await()
+
+    } catch (e: Exception) {
+        println("Error: ${e.message}")
+    }
+}
+```
+* Explanation:
+    - The coroutine throws an exception.
+    - `await()` retrieves the result and propagates the exception.
+    - `try-catch` handles the error.
+
+<br>
+
+### Structured Concurrency
+* Structured concurrency means that **coroutines should be organized within a parent-child relationship** and **have a clearly defined lifecycle**.
+* A parent coroutine manages its child coroutines.
+* For example:
+    - A parent starts two child coroutines.
+    - The parent waits for both children to finish.
+    - If the parent is cancelled, its children are cancelled too.
+* Example:
+```kt
+fun main() = runBlocking {
+    launch {
+        launch {
+            delay(1000)
+            println("Child 1 finished")
+        }
+
+        launch {
+            delay(1500)
+            println("Child 2 finished")
+        }
+
+        println("Parent started")
+    }
+
+    println("Main finished")
+}
+```
+* Explanation:
+    - The outer `launch` is the parent coroutine.
+    - The two inner `launch` blocks are child coroutines.
+    - The parent waits for its children before completing.
+    - `runBlocking` also waits for its child coroutine hierarchy.
+
+<br>
+
+### Sequential, Parallel, and Lazy Execution
+* These describe different ways of executing coroutines.
+
+#### Sequential Execution
+* **Tasks execute one after another**. The next task starts after the previous task finishes.
+* Example:
+```kt
+fun main() = runBlocking {
+    val result1 = async {
+        delay(1000)
+        10
+    }.await()
+
+    val result2 = async {
+        delay(1000)
+        20
+    }.await()
+
+    println(result1 + result2)
+}
+```
+* Explanation:
+    - The first task starts and finishes before the second task starts.
+    - Total execution time is approximately two seconds.
+
+#### Parallel (Concurrent) Execution
+* Tasks are started without waiting for one another, allowing their work to **overlap**.
+* Example:
+```kt
+fun main() = runBlocking {
+    val task1 = async {
+        delay(1000)
+        10
+    }
+
+    val task2 = async {
+        delay(1000)
+        20
+    }
+
+    println(task1.await() + task2.await())
+}
+```
+* Explanation:
+    - Both coroutines start immediately.
+    - They perform their work concurrently.
+    - `await()` retrieves their results.
+    - Total execution time is approximately one second.
+
+#### Lazy Execution
+* Lazy execution means **a coroutine does not start immediately**. It **starts only when explicitly requested**.
+* Example:
+```kt
+fun main() = runBlocking {
+    val task = async(start = CoroutineStart.LAZY) {
+        delay(1000)
+        100
+    }
+
+    println("Coroutine not started yet")
+
+    println(task.await())
+}
+```
+* Explanation:
+    - `CoroutineStart.LAZY` delays coroutine execution.
+    - The coroutine starts when `await()` is called.
+    - You can also start it explicitly using `start()`.
+
+<br>
+
+### `withContext`
+* `withContext` is **used to switch the coroutine's execution context** or dispatcher.
+* It is **commonly used to move heavy operations away from the main thread**.
+* Common dispatchers:
+    - `Dispatchers.Main` – UI operations (Android).
+    - `Dispatchers.IO` – Network and database operations.
+    - `Dispatchers.Default` – CPU-intensive operations.
+    - `Dispatchers.Unconfined` – Starts in the current thread and has special resumption behavior; rarely needed in normal application code.
+* Example:
+```kt
+import kotlinx.coroutines.*
+
+fun main() = runBlocking {
+    val result = withContext(Dispatchers.IO) {
+        delay(1000)
+        "Data downloaded!"
+    }
+
+    println(result)
+}
+```
+* Explanation:
+    - `withContext(Dispatchers.IO)` switches to the IO dispatcher.
+    - The operation runs in an IO-appropriate coroutine context.
+    - `withContext` suspends the caller until the block finishes.
+    - The result is returned to the caller.
+
+<br>
+
+### Summary
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-28_14-02.png)
+
+#### How Everything Connects
+
+![alt text](images/android-kotlin-dev-masterclass/2026-12-28_14-03.png)
 
 ---
